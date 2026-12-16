@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Andon MVP",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 20, "left": -130, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledR", "top": -110, "left": 150, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledY", "top": -110, "left": 200, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledG", "top": -110, "left": 250, "attrs": { "color": "green" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "btn1:1.l", "esp:18", "green", [] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [] ],
+    [ "ledR:A", "esp:4", "red", [] ],
+    [ "ledR:C", "esp:GND.2", "black", [] ],
+    [ "ledY:A", "esp:5", "gold", [] ],
+    [ "ledY:C", "esp:GND.2", "black", [] ],
+    [ "ledG:A", "esp:19", "limegreen", [] ],
+    [ "ledG:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
